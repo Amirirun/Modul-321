@@ -40,6 +40,34 @@ services:
       interval: 10s
       timeout: 5s
       retries: 6
+  orderservice:
+    build:
+      context: .
+      dockerfile: src/OrderService/Dockerfile
+    environment:
+      <<: *jwt
+      MenuService__BaseUrl: http://menuservice:8080
+      ConnectionStrings__Database: Data Source=/data/lunchorder.db
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: ${LUNCH_RABBIT_USER:-lunchorder}
+      RabbitMq__Password: ${LUNCH_RABBIT_PASSWORD:?Set LUNCH_RABBIT_PASSWORD}
+    volumes:
+      - orders:/data
+    healthcheck: *health
+  eventlogservice:
+    build:
+      context: .
+      dockerfile: src/EventLogService/Dockerfile
+    environment:
+      ConnectionStrings__Database: Data Source=/data/lunchorder.db
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: ${LUNCH_RABBIT_USER:-lunchorder}
+      RabbitMq__Password: ${LUNCH_RABBIT_PASSWORD:?Set LUNCH_RABBIT_PASSWORD}
+    volumes:
+      - events:/data
+    ports:
+      - "127.0.0.1:8083:8080"
+    healthcheck: *health
   gateway:
     image: nginx:alpine
     ports:
@@ -54,3 +82,5 @@ services:
 volumes:
   menus:
   rabbit:
+  orders:
+  events:
