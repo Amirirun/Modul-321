@@ -1,0 +1,9 @@
+.env
+**/bin/
+**/obj/
+.vs/
+*.db
+*.db-*
+
+.local-dotnet/
+.local-nuget/
