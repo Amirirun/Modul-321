@@ -6,7 +6,7 @@ AuthService prüft drei konfigurierte Demo-Konten und stellt signierte JWTs aus.
 
 Kopiere .env.example nach .env. Setze einen zufälligen JWT-Schlüssel mit mindestens 32 ASCII-Zeichen, drei verschiedene Demo-Passwörter und ein RabbitMQ-Passwort. Starte Docker Desktop und führe docker compose up --build aus. Das Gateway ist unter http://localhost:8080 verfügbar.
 
-Die Basiskonfiguration startet AuthService, MenuService, RabbitMQ und Nginx. OrderService und EventLogService werden mit Navids Branch ergänzt. Das Gateway enthält die spätere Order-Route bereits. Es gibt keine öffentliche Route zum Eventlog.
+Docker Compose startet AuthService, MenuService, OrderService, EventLogService, RabbitMQ und Nginx. Das Eventlog ist für die lokale Demo unter http://127.0.0.1:8083/api/events erreichbar.
 
 ## Prüfen
 
